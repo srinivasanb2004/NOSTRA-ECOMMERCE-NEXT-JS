@@ -14,7 +14,7 @@ export default function ProductGrid({
             {products.map((product) => (
                 <div
                     key={product.id}
-                    className="group overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                    className="product-card group"
                 >
                     {/* Clickable area */}
                     <Link href={`/products/${product.id}`} className="block">
@@ -22,7 +22,7 @@ export default function ProductGrid({
                             <img
                                 src={product.image || '/placeholder.jpg'}
                                 alt={product.name}
-                                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                className="product-image h-full w-full object-cover"
                             />
 
                             <div className="absolute right-3 top-3 z-10">
@@ -35,14 +35,20 @@ export default function ProductGrid({
                             </div>
 
                             {product.featured && (
-                                <span className="absolute left-3 top-3 rounded-full bg-black px-3 py-1 text-xs font-semibold text-white">
+                                <span className="badge-new absolute left-3 top-3 rounded px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide">
                                     Bestseller
+                                </span>
+                            )}
+
+                            {!product.featured && (product.discount || 30) > 0 && (
+                                <span className="badge-sale absolute left-3 top-3 rounded px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide">
+                                    -{product.discount || 30}%
                                 </span>
                             )}
                         </div>
 
                         <div className="p-4">
-                            <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
+                            <p className="text-[11px] font-extrabold uppercase tracking-wide text-zinc-400">
                                 NOSTRA
                             </p>
 
@@ -57,7 +63,7 @@ export default function ProductGrid({
                             </div>
 
                             <div className="mt-3 flex items-center gap-2">
-                                <p className="text-base font-bold text-zinc-900">
+                                <p className="text-base font-black text-zinc-900">
                                     ₹{product.price}
                                 </p>
 
@@ -67,7 +73,7 @@ export default function ProductGrid({
                                     </p>
                                 )}
 
-                                <span className="text-xs font-semibold text-green-700">
+                                <span className="text-xs font-bold text-[#ed1c24]">
                                     {product.discount || 30}% OFF
                                 </span>
                             </div>

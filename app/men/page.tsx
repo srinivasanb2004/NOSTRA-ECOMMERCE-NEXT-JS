@@ -47,7 +47,7 @@ export default async function MenPage({ searchParams }: Props) {
     }
 
     return (
-        <main className="bg-[#f7f3ee] pb-16">
+        <main className="bg-white pb-16">
             {/* Hero */}
             <section className="border-b border-black/5 bg-white">
                 <div className="container-app py-10">
@@ -86,7 +86,7 @@ export default async function MenPage({ searchParams }: Props) {
                                 <button
                                     key={page}
                                     className={`h-10 w-10 rounded-full text-sm font-medium ${page === 1
-                                            ? 'bg-black text-white'
+                                            ? 'bg-[#ed1c24] text-white'
                                             : 'border border-zinc-300 bg-white hover:border-black'
                                         }`}
                                 >

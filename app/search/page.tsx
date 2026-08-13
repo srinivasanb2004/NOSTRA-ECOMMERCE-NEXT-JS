@@ -22,7 +22,7 @@ export default async function SearchPage({
     : []
 
   return (
-    <main className="bg-[#f7f3ee]">
+    <main className="bg-white">
       <section className="container-app py-10">
         <p className="text-sm text-zinc-500">Search</p>
 

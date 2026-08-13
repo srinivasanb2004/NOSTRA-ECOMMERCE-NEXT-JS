@@ -27,7 +27,7 @@ export default function CartPage() {
           </p>
           <Link
             href="/men"
-            className="mt-6 inline-flex rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-zinc-800"
+            className="mt-6 inline-flex rounded-md bg-[#ed1c24] px-6 py-3 text-sm font-bold uppercase tracking-wide text-white hover:bg-[#c8151c]"
           >
             Continue Shopping
           </Link>
@@ -37,7 +37,7 @@ export default function CartPage() {
   }
 
   return (
-    <main className="bg-[#f7f3ee]">
+    <main className="bg-white">
       <div className="container-app py-10">
         <div className="mb-8">
           <p className="text-sm text-zinc-500">Home / Cart</p>
@@ -167,7 +167,7 @@ export default function CartPage() {
 
             <Link
               href="/checkout"
-              className="mt-6 flex w-full items-center justify-center rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-zinc-800"
+              className="mt-6 flex w-full items-center justify-center rounded-md bg-[#ed1c24] px-6 py-3 text-sm font-bold uppercase tracking-wide text-white hover:bg-[#c8151c]"
             >
               Proceed to Checkout
             </Link>

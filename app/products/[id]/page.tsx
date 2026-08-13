@@ -35,7 +35,7 @@ export default async function ProductPage({ params }: Props) {
       : [product.image]
 
   return (
-    <main className="bg-[#f7f3ee]">
+    <main className="bg-white">
       <div className="container-app py-8">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           {/* Gallery */}

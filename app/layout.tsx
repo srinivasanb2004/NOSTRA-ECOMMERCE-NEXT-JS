@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Manrope } from 'next/font/google'
+import { Manrope, Permanent_Marker } from 'next/font/google'
 import './globals.css'
 
 import Navbar from '@/components/navbar'
@@ -10,9 +10,15 @@ const manrope = Manrope({
   variable: '--font-manrope',
 })
 
+const marker = Permanent_Marker({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-marker',
+})
+
 export const metadata: Metadata = {
-  title: 'NOSTRA — Premium Fashion Store',
-  description: 'Modern fashion e-commerce built with Next.js',
+  title: 'NOSTRA — Officially Unofficial Streetwear',
+  description: 'Bold graphic tees, hoodies, sneakers and pop-culture fashion.',
 }
 
 export default function RootLayout({
@@ -23,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${manrope.variable} bg-[#f7f3ee] font-sans text-zinc-900 antialiased`}
+        className={`${manrope.variable} ${marker.variable} bg-white font-sans text-zinc-900 antialiased`}
       >
         <AuthProvider>
           <div className="min-h-screen">

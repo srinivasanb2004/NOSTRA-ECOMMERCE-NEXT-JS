@@ -20,7 +20,7 @@ export default function WishlistPage() {
         </p>
         <Link
           href="/men"
-          className="mt-6 inline-flex rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-zinc-800"
+          className="mt-6 inline-flex rounded-md bg-[#ed1c24] px-6 py-3 text-sm font-bold uppercase tracking-wide text-white hover:bg-[#c8151c]"
         >
           Discover Products
         </Link>
@@ -29,7 +29,7 @@ export default function WishlistPage() {
   }
 
   return (
-    <main className="bg-[#f7f3ee]">
+    <main className="bg-white">
       <div className="container-app py-10">
         <div className="mb-8 flex items-center justify-between">
           <div>
@@ -88,7 +88,7 @@ export default function WishlistPage() {
                       image: item.image,
                     })
                   }
-                  className="flex-1 rounded-full bg-black px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-800"
+                  className="flex-1 rounded-md bg-[#ed1c24] px-4 py-2 text-sm font-bold uppercase tracking-wide text-white hover:bg-[#c8151c]"
                 >
                   Move to Cart
                 </button>

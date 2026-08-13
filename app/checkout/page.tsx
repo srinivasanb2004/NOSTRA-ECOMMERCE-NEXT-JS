@@ -16,7 +16,7 @@ export default function CheckoutPage() {
   const total = subtotal + shipping + tax
 
   return (
-    <main className="bg-[#f7f3ee]">
+    <main className="bg-white">
       <div className="container-app py-10">
         <div className="mb-8">
           <p className="text-sm text-zinc-500">Home / Checkout</p>
@@ -66,7 +66,7 @@ export default function CheckoutPage() {
             <Link
               href="/order-success"
               onClick={() => clearCart()}
-              className="flex w-full items-center justify-center rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-zinc-800"
+              className="flex w-full items-center justify-center rounded-md bg-[#ed1c24] px-6 py-3 text-sm font-bold uppercase tracking-wide text-white hover:bg-[#c8151c]"
             >
               Place Order
             </Link>

@@ -68,7 +68,7 @@ export default function RegisterPage() {
 
         <button
           type="submit"
-          className="w-full rounded-xl bg-black py-3 font-medium text-white"
+          className="w-full rounded-md bg-[#ed1c24] py-3 font-bold uppercase tracking-wide text-white hover:bg-[#c8151c]"
         >
           Register
         </button>

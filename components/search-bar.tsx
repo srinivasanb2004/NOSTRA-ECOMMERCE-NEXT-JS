@@ -105,8 +105,8 @@ export default function SearchBar() {
       className="relative hidden w-full max-w-sm md:block"
     >
       {/* Search input */}
-      <div className="flex items-center rounded-full border border-zinc-200 bg-white px-4 py-2 shadow-sm">
-        <Search className="h-4 w-4 text-zinc-400" />
+      <div className="flex items-center rounded-md border-2 border-zinc-200 bg-zinc-50 px-4 py-2 transition focus-within:border-[#0d0d0d] focus-within:bg-white">
+        <Search className="h-4 w-4 shrink-0 text-zinc-500" />
 
         <input
           ref={inputRef}
@@ -141,7 +141,7 @@ export default function SearchBar() {
             }
           }}
           placeholder="Search products"
-          className="ml-2 w-full bg-transparent text-sm outline-none placeholder:text-zinc-400"
+          className="ml-2 w-full bg-transparent text-sm font-medium text-zinc-900 outline-none placeholder:font-normal placeholder:text-zinc-400"
         />
 
         {query && (
@@ -151,7 +151,7 @@ export default function SearchBar() {
               setResults([])
               setOpen(false)
             }}
-            className="ml-2 text-zinc-400 hover:text-zinc-600"
+            className="ml-2 shrink-0 text-zinc-400 hover:text-zinc-700"
           >
             <X className="h-4 w-4" />
           </button>
@@ -160,7 +160,7 @@ export default function SearchBar() {
 
       {/* Dropdown */}
       {open && (
-        <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xl">
+        <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-md border border-zinc-200 bg-white shadow-xl">
           {query.trim() ? (
             results.length > 0 ? (
               <div className="max-h-96 overflow-y-auto">

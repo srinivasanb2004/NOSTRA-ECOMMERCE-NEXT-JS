@@ -47,7 +47,7 @@ export default async function WomenPage({ searchParams }: Props) {
   }
 
   return (
-    <main className="bg-[#f7f3ee] pb-16">
+    <main className="bg-white pb-16">
       <section className="border-b border-black/5 bg-white">
         <div className="container-app py-10">
           <p className="text-sm text-zinc-500">Home / Women</p>

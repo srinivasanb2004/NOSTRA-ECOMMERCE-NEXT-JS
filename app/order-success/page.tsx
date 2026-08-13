@@ -20,7 +20,7 @@ export default function OrderSuccessPage() {
         <div className="mt-8 flex flex-col gap-3">
           <Link
             href="/men"
-            className="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-zinc-800"
+            className="rounded-md bg-[#ed1c24] px-6 py-3 text-sm font-bold uppercase tracking-wide text-white hover:bg-[#c8151c]"
           >
             Continue Shopping
           </Link>
