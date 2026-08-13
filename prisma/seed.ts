@@ -1,91 +1,84 @@
 import { PrismaClient } from '@prisma/client'
 import { faker } from '@faker-js/faker'
-import {
-    menImages,
-    womenImages,
-    collectionImages,
-} from '../lib/fashion-images'
+import { menImages, collectionImages, sneakerImages, capImages, jacketImages, accessoryImages } from '../lib/fashion-images'
+
 const prisma = new PrismaClient()
+const menSub = ['T-Shirts', 'Shirts', 'Polos', 'Jeans', 'Baggy Pants', 'Hoodies', 'Trousers']
+const collectionSub = ['Polos', 'Jeans', 'Baggy Pants', 'Streetwear', 'T-Shirts', 'Shirts', 'Trousers']
+const sneakerSub = ['Low Tops', 'Retro Runners', 'Chunky Soles', 'White Sneakers', 'High Tops']
+const colors = ['Black', 'White', 'Blue', 'Brown', 'Beige', 'Grey', 'Red']
+const apparelSizes = ['S', 'M', 'L', 'XL']
+const shoeSizes = ['6', '7', '8', '9', '10', '11']
 
-const menSub = ['T-Shirts', 'Shirts', 'Hoodies', 'Jeans', 'Jackets']
-const womenSub = ['Dresses', 'Tops', 'Skirts', 'Jeans', 'Blazers']
-const collectionSub = ['Capsule', 'Travel', 'Essentials']
+function imagePoolFor(category: string, subcategory: string) {
+  if (subcategory === 'Caps') return capImages
+  if (subcategory === 'Jackets') return jacketImages
+  if (subcategory === 'Accessories') return accessoryImages
+  if (category === 'Sneakers') return sneakerImages
+  if (category === 'Collections') return collectionImages
+  return menImages
+}
 
-const colors = ['Black', 'White', 'Blue', 'Brown', 'Beige', 'Grey']
-const sizes = ['S', 'M', 'L', 'XL']
+function productName(category: string, subcategory: string, index: number) {
+  if (subcategory === 'Caps') return `${['Classic', 'Varsity', 'Canvas', 'Street', 'Logo'][index % 5]} ${['Baseball Cap', 'Dad Cap', 'Snapback'][index % 3]}`
+  if (subcategory === 'Jackets') return `${['Washed', 'Utility', 'Urban', 'Classic', 'Oversized'][index % 5]} ${['Denim Jacket', 'Bomber Jacket', 'Workwear Jacket'][index % 3]}`
+  if (subcategory === 'Accessories') return `${['Everyday', 'Street', 'Premium', 'Utility', 'Minimal'][index % 5]} ${['Crossbody Bag', 'Backpack', 'Watch', 'Sunglasses'][index % 4]}`
+  if (category === 'Sneakers') return `${faker.color.human()} ${subcategory} Sneakers`
+  return faker.commerce.productName()
+}
 
 function makeProduct(category: string, subcategory: string, index: number) {
-    const name = faker.commerce.productName()
+  const sneaker = category === 'Sneakers'
+  const name = productName(category, subcategory, index)
+  const imagePool = imagePoolFor(category, subcategory)
+  const mainIndex = (index - 1) % imagePool.length
+  const mainImage = imagePool[mainIndex]
+  const gallery = Array.from({ length: Math.min(4, imagePool.length) }, (_, offset) => imagePool[(mainIndex + offset) % imagePool.length])
+  const price = faker.number.int({ min: sneaker ? 1799 : 699, max: sneaker ? 6499 : 5999 })
+  const mrp = price + faker.number.int({ min: 500, max: 2200 })
 
-    const imagePool =
-        category === 'Men'
-            ? menImages
-            : category === 'Women'
-                ? womenImages
-                : collectionImages
-
-    const mainImage = faker.helpers.arrayElement(imagePool)
-
-    return {
-        name,
-        slug: `${faker.helpers.slugify(name)}-${index}-${Date.now()}`,
-        description: faker.commerce.productDescription(),
-        category,
-        subcategory,
-        gender: category,
-        price: faker.number.int({ min: 999, max: 5999 }),
-        mrp: faker.number.int({ min: 1999, max: 7999 }),
-        discount: faker.number.int({ min: 10, max: 50 }),
-        rating: faker.number.float({ min: 3.8, max: 5, fractionDigits: 1 }),
-        reviewCount: faker.number.int({ min: 10, max: 500 }),
-        colors: faker.helpers.arrayElements(colors, { min: 1, max: 3 }),
-        sizes: faker.helpers.arrayElements(sizes, { min: 2, max: 4 }),
-        image: mainImage,
-        gallery: faker.helpers.arrayElements(imagePool, {
-            min: 3,
-            max: 4,
-        }),
-        stock: faker.number.int({ min: 0, max: 50 }),
-        featured: faker.datatype.boolean(),
-    }
+  return {
+    name,
+    slug: `${faker.helpers.slugify(name)}-${category.toLowerCase()}-${index}-${Date.now()}`,
+    description: sneaker
+      ? 'Street-ready sneakers with a comfort-focused fit and versatile everyday styling.'
+      : `${subcategory} designed for easy everyday styling, comfort and repeat wear.`,
+    category,
+    subcategory,
+    gender: 'Men',
+    price,
+    mrp,
+    discount: Math.round(((mrp - price) / mrp) * 100),
+    rating: faker.number.float({ min: 3.8, max: 5, fractionDigits: 1 }),
+    reviewCount: faker.number.int({ min: 10, max: 500 }),
+    colors: faker.helpers.arrayElements(colors, { min: 1, max: 3 }),
+    sizes: faker.helpers.arrayElements(sneaker ? shoeSizes : apparelSizes, { min: 2, max: 4 }),
+    image: mainImage,
+    gallery,
+    stock: faker.number.int({ min: 0, max: 50 }),
+    featured: index % 7 === 0,
+  }
 }
 
 async function main() {
-    console.log('Deleting old products...')
-    await prisma.product.deleteMany()
+  console.log('Deleting old products...')
+  await prisma.product.deleteMany()
+  const data: any[] = []
 
-    const data: any[] = []
+  // Core menswear: 140 products
+  for (let i = 1; i <= 140; i++) data.push(makeProduct('Men', menSub[(i - 1) % menSub.length], i))
 
-    for (let i = 1; i <= 200; i++) {
-        data.push(makeProduct('Men', faker.helpers.arrayElement(menSub), i))
-    }
+  // Homepage category additions: exactly 20 products each
+  for (let i = 141; i <= 160; i++) data.push(makeProduct('Men', 'Caps', i))
+  for (let i = 161; i <= 180; i++) data.push(makeProduct('Men', 'Jackets', i))
+  for (let i = 181; i <= 200; i++) data.push(makeProduct('Men', 'Accessories', i))
 
-    for (let i = 201; i <= 400; i++) {
-        data.push(makeProduct('Women', faker.helpers.arrayElement(womenSub), i))
-    }
+  for (let i = 201; i <= 350; i++) data.push(makeProduct('Collections', collectionSub[(i - 201) % collectionSub.length], i))
+  for (let i = 351; i <= 500; i++) data.push(makeProduct('Sneakers', sneakerSub[(i - 351) % sneakerSub.length], i))
 
-    for (let i = 401; i <= 500; i++) {
-        data.push(
-            makeProduct('Collections', faker.helpers.arrayElement(collectionSub), i)
-        )
-    }
-
-    console.log(`Creating ${data.length} products...`)
-
-    await prisma.product.createMany({
-        data,
-        skipDuplicates: true,
-    })
-
-    const count = await prisma.product.count()
-    console.log(`✅ Database now has ${count} products`)
+  console.log(`Creating ${data.length} products...`)
+  await prisma.product.createMany({ data, skipDuplicates: true })
+  console.log(`✅ Database now has ${await prisma.product.count()} products with expanded image variety`)
 }
 
-main()
-    .catch((e) => {
-        console.error(e)
-        process.exit(1)
-    })
-    .finally(async () => {
-        await prisma.$disconnect()
-    })
+main().catch((e) => { console.error(e); process.exit(1) }).finally(async () => prisma.$disconnect())

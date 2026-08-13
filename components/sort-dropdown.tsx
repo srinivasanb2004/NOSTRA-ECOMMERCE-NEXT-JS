@@ -1,29 +1,27 @@
 'use client'
 
-import { useRouter, useSearchParams } from 'next/navigation'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
-export default function SortDropdown({
-  defaultValue,
-}: {
-  defaultValue: string
-}) {
+export default function SortDropdown({ defaultValue }: { defaultValue: string }) {
   const router = useRouter()
+  const pathname = usePathname()
   const params = useSearchParams()
 
   function handleChange(value: string) {
     const next = new URLSearchParams(params.toString())
-    next.set('sort', value)
-    router.push(`/men?${next.toString()}`)
+    if (value === 'newest') next.delete('sort')
+    else next.set('sort', value)
+    const query = next.toString()
+    router.push(query ? `${pathname}?${query}` : pathname, { scroll: false })
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <label className="text-sm text-zinc-600">Sort by</label>
-
+    <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-start">
+      <label className="whitespace-nowrap text-sm text-zinc-600">Sort by</label>
       <select
-        defaultValue={defaultValue}
+        value={defaultValue}
         onChange={(e) => handleChange(e.target.value)}
-        className="rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-black"
+        className="min-w-0 flex-1 rounded-xl border border-zinc-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-black sm:flex-none"
       >
         <option value="newest">Newest</option>
         <option value="price_asc">Price: Low to High</option>

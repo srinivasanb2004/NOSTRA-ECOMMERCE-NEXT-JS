@@ -2,7 +2,7 @@ export type Product = {
   id: string
   name: string
    description: string
-  category: 'Men' | 'Women' | 'Collections'
+  category: 'Men' | 'Collections' | 'Sneakers'
   subcategory: string
   price: number
   image: string
@@ -87,80 +87,6 @@ export const products: Product[] = [
     size: ['S', 'M', 'L'],
   },
 
-  {
-    id: '7',
-    name: 'Satin Slip Dress',
-     description: 'Premium heavyweight cotton t-shirt with a relaxed oversized fit.',
-    category: 'Women',
-    subcategory: 'Dresses',
-    price: 3299,
-    image:
-      'https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200&auto=format&fit=crop',
-    featured: true,
-    color: 'Champagne',
-    size: ['S', 'M', 'L'],
-  },
-  {
-    id: '8',
-    name: 'Ribbed Knit Top',
-     description: 'Premium heavyweight cotton t-shirt with a relaxed oversized fit.',
-    category: 'Women',
-    subcategory: 'Tops',
-    price: 1499,
-    image:
-      'https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop',
-    color: 'Cream',
-    size: ['S', 'M'],
-  },
-  {
-    id: '9',
-    name: 'Pleated Midi Skirt',
-     description: 'Premium heavyweight cotton t-shirt with a relaxed oversized fit.',
-    category: 'Women',
-    subcategory: 'Skirts',
-    price: 2399,
-    image:
-      'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1200&auto=format&fit=crop',
-    color: 'Brown',
-    size: ['S', 'M', 'L'],
-  },
-  {
-    id: '10',
-    name: 'Structured Blazer',
-     description: 'Premium heavyweight cotton t-shirt with a relaxed oversized fit.',
-    category: 'Women',
-    subcategory: 'Blazers',
-    price: 4599,
-    image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop',
-    featured: true,
-    color: 'Black',
-    size: ['M', 'L'],
-  },
-  {
-    id: '11',
-    name: 'Straight Fit Jeans',
-     description: 'Premium heavyweight cotton t-shirt with a relaxed oversized fit.',
-    category: 'Women',
-    subcategory: 'Jeans',
-    price: 2599,
-    image:
-      'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1200&auto=format&fit=crop',
-    color: 'Blue',
-    size: ['S', 'M', 'L'],
-  },
-  {
-    id: '12',
-    name: 'Cashmere Blend Sweater',
-     description: 'Premium heavyweight cotton t-shirt with a relaxed oversized fit.',
-    category: 'Women',
-    subcategory: 'Sweaters',
-    price: 3899,
-    image:
-      'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop',
-    color: 'Camel',
-    size: ['S', 'M', 'L'],
-  },
 
   {
     id: '13',

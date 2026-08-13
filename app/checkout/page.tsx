@@ -17,15 +17,15 @@ export default function CheckoutPage() {
 
   return (
     <main className="bg-white">
-      <div className="container-app py-10">
+      <div className="container-app py-6 sm:py-10">
         <div className="mb-8">
           <p className="text-sm text-zinc-500">Home / Checkout</p>
-          <h1 className="mt-2 text-4xl font-black">Checkout</h1>
+          <h1 className="mt-2 text-3xl font-black sm:text-4xl">Checkout</h1>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
           {/* Form */}
-          <div className="space-y-6 rounded-[2rem] border border-zinc-200 bg-white p-6 shadow-sm">
+          <div className="space-y-6 rounded-[1.5rem] border border-zinc-200 bg-white p-4 shadow-sm sm:rounded-[2rem] sm:p-6">
             <section>
               <h2 className="text-xl font-black">Shipping Address</h2>
 
@@ -73,7 +73,7 @@ export default function CheckoutPage() {
           </div>
 
           {/* Summary */}
-          <aside className="sticky top-24 h-fit rounded-[2rem] border border-zinc-200 bg-white p-6 shadow-sm">
+          <aside className="h-fit rounded-[1.5rem] border border-zinc-200 bg-white p-4 shadow-sm sm:rounded-[2rem] sm:p-6 lg:sticky lg:top-32">
             <h2 className="text-2xl font-black">Order Summary</h2>
 
             <div className="mt-6 space-y-4 text-sm">

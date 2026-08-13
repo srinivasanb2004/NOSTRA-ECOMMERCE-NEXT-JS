@@ -36,10 +36,10 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md items-center px-6">
+    <main className="mx-auto flex min-h-[70vh] max-w-md items-center px-4 py-10 sm:px-6">
       <form
         onSubmit={handleSubmit}
-        className="w-full space-y-4 rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm"
+        className="w-full space-y-4 rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8"
       >
         <h1 className="text-center text-3xl font-bold">Create account</h1>
 

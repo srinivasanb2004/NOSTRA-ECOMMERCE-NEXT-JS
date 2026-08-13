@@ -34,7 +34,7 @@ export default function FilterSidebar({
       <div className="mt-6">
         <label className="text-sm font-medium">Category</label>
         <div className="mt-3 space-y-2 text-sm">
-          {['All', 'Men', 'Women', 'Collections'].map((item) => (
+          {['All', 'Men', 'Collections', 'Sneakers'].map((item) => (
             <label key={item} className="flex items-center gap-2">
               <input
                 type="radio"

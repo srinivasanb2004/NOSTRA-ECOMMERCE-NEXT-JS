@@ -26,8 +26,8 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md items-center px-6">
-      <form onSubmit={handleLogin} className="w-full space-y-4 rounded-3xl border p-8 shadow-sm">
+    <main className="mx-auto flex min-h-[70vh] max-w-md items-center px-4 py-10 sm:px-6">
+      <form onSubmit={handleLogin} className="w-full space-y-4 rounded-3xl border p-6 shadow-sm sm:p-8">
         <h1 className="text-center text-3xl font-bold">Login</h1>
 
         <input

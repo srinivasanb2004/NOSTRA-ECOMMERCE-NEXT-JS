@@ -21,24 +21,52 @@ export default function HomePage() {
   const heroSlides = [
     {
       badge: 'New Drop',
-      heading: ['Wear it', 'Loud'],
-      text: "Officially unofficial graphic tees, hoodies and sneakers for people who don't do boring.",
+      heading: ['City Fits,', 'After Dark'],
+      text: 'Clean layers, relaxed shapes and confident streetwear for every late-night plan.',
       image:
-        'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1600&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?q=88&w=2000&auto=format&fit=crop',
     },
     {
-      badge: 'Bestseller',
-      heading: ['Own The', 'Streets'],
-      text: 'Bold graphic tees built for everyday wear, dropped straight from the streets.',
+      badge: 'Street Edit',
+      heading: ['Make Your', 'Own Rules'],
+      text: 'Statement silhouettes and easy everyday pieces made to stand out without trying too hard.',
       image:
-        'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1600&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1523398002811-999ca8dec234?q=88&w=2000&auto=format&fit=crop',
     },
     {
-      badge: 'Just Landed',
-      heading: ['Layer Up,', 'In Style'],
-      text: 'Premium hoodies and outerwear made for comfort without cutting the edge.',
+      badge: 'Denim Season',
+      heading: ['Blue Mood,', 'Big Energy'],
+      text: 'Washed denim, oversized layers and effortless fits built for repeat wear.',
       image:
-        'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1600&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1548883354-94bcfe321cbb?q=88&w=2000&auto=format&fit=crop',
+    },
+    {
+      badge: 'Weekend Uniform',
+      heading: ['Relaxed By', 'Design'],
+      text: 'Soft textures, easy tailoring and off-duty essentials that keep the look sharp.',
+      image:
+        'https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?q=88&w=2000&auto=format&fit=crop',
+    },
+    {
+      badge: 'Sneaker Culture',
+      heading: ['Fresh From', 'The Ground Up'],
+      text: 'Build the whole fit from the shoes up with clean sneakers and street-ready staples.',
+      image:
+        'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=88&w=2000&auto=format&fit=crop',
+    },
+    {
+      badge: 'Essential Layers',
+      heading: ['Keep It', 'Effortless'],
+      text: 'Minimal basics, premium layers and modern proportions for an always-ready wardrobe.',
+      image:
+        'https://images.unsplash.com/photo-1589310243389-96a5483213a8?q=88&w=2000&auto=format&fit=crop',
+    },
+    {
+      badge: 'Nostra Select',
+      heading: ['Dress For', 'Your Moment'],
+      text: 'From coffee runs to night plans, curated looks made to move with your day.',
+      image:
+        'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?q=88&w=2000&auto=format&fit=crop',
     },
   ]
 
@@ -125,7 +153,7 @@ export default function HomePage() {
       ],
       sub: 'ALL NEW DROP',
       image:
-        'https://images.unsplash.com/photo-1523398002811-999ca8dec234?q=80&w=1920&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=85&w=1920&auto=format&fit=crop',
     },
     {
       eyebrow: 'NOSTRA ORIGINALS: NIGHT RUN',
@@ -167,7 +195,7 @@ export default function HomePage() {
       name: 'Brak',
       fitType: 'Cropped Denim',
       image:
-        'https://images.unsplash.com/photo-1475178626620-a4d074967452?q=80&w=900&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1548883354-7622d03aca27?q=80&w=900&auto=format&fit=crop',
       callouts: [
         { label: 'wide thigh', top: '34%', side: 'right' as const, offset: '4%', arrow: 'up-right' as const },
       ],
@@ -215,31 +243,37 @@ export default function HomePage() {
   const categories = [
     {
       title: 'T-Shirts',
+      href: '/category/t-shirts',
       image:
         'https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=600&auto=format&fit=crop',
     },
     {
       title: 'Hoodies',
+      href: '/category/hoodies',
       image:
         'https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600&auto=format&fit=crop',
     },
     {
       title: 'Sneakers',
+      href: '/sneakers',
       image:
         'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=600&auto=format&fit=crop',
     },
     {
       title: 'Jackets',
+      href: '/category/jackets',
       image:
         'https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=600&auto=format&fit=crop',
     },
     {
       title: 'Caps',
+      href: '/category/caps',
       image:
         'https://images.unsplash.com/photo-1521369909029-2afed882baee?q=80&w=600&auto=format&fit=crop',
     },
     {
       title: 'Accessories',
+      href: '/category/accessories',
       image:
         'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=600&auto=format&fit=crop',
     },
@@ -249,14 +283,14 @@ export default function HomePage() {
     { icon: Truck, title: 'Free Shipping', desc: 'On orders above ₹999' },
     { icon: RefreshCcw, title: '30 Day Returns', desc: 'Easy exchange & refunds' },
     { icon: ShieldCheck, title: '100% Secure', desc: 'Safe & trusted payments' },
-    { icon: Percent, title: 'App Exclusive', desc: 'Extra 10% cashback' },
+    { icon: Percent, title: 'App Exclusive', desc: 'Extra 20% cashback' },
   ]
 
   return (
     <main className="bg-white text-zinc-900">
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-[#0d0d0d]">
-        <div className="relative h-[78vh] w-full overflow-hidden">
+        <div className="relative h-[72svh] min-h-[540px] w-full overflow-hidden sm:h-[76vh] md:h-[78vh]">
           <div
             className="flex h-full"
             style={{
@@ -274,21 +308,21 @@ export default function HomePage() {
                 <img
                   src={slide.image}
                   alt={slide.heading.join(' ')}
-                  className="h-full w-full object-cover opacity-60"
+                  className="h-full w-full object-cover opacity-78"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/10" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-black/5" />
               </div>
             ))}
           </div>
 
           {/* Slide content overlay */}
-          <div className="container-app pointer-events-none absolute inset-0 flex items-center py-20">
+          <div className="container-app pointer-events-none absolute inset-0 flex items-center py-12 sm:py-20">
             <div className="pointer-events-auto max-w-2xl text-white">
               <span className="inline-block rounded bg-[#ed1c24] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.2em]">
                 {heroSlides[heroIndex].badge}
               </span>
 
-              <h1 className="mt-6 text-5xl font-black uppercase italic leading-[0.95] md:text-7xl">
+              <h1 className="mt-5 text-4xl font-black uppercase italic leading-[0.95] min-[390px]:text-5xl md:mt-6 md:text-7xl">
                 {heroSlides[heroIndex].heading[0]}
                 <br />
                 <span className="text-[#ed1c24]">
@@ -296,24 +330,24 @@ export default function HomePage() {
                 </span>
               </h1>
 
-              <p className="mt-6 max-w-xl text-lg leading-8 text-white/80">
+              <p className="mt-4 max-w-xl text-sm leading-6 text-white/85 sm:mt-6 sm:text-lg sm:leading-8">
                 {heroSlides[heroIndex].text}
               </p>
 
-              <div className="mt-10 flex flex-wrap gap-4">
+              <div className="mt-7 flex flex-wrap gap-3 sm:mt-10 sm:gap-4">
                 <Link
                   href="/men"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#ed1c24] px-7 py-3 text-sm font-extrabold uppercase tracking-wide text-white hover:bg-[#c8151c]"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#ed1c24] px-5 py-3 text-xs sm:px-7 sm:text-sm font-extrabold uppercase tracking-wide text-white hover:bg-[#c8151c]"
                 >
                   Shop Men
                   <ArrowRight className="h-4 w-4" />
                 </Link>
 
                 <Link
-                  href="/women"
-                  className="inline-flex items-center gap-2 rounded-md border-2 border-white px-7 py-3 text-sm font-extrabold uppercase tracking-wide text-white hover:bg-white hover:text-black"
+                  href="/sneakers"
+                  className="inline-flex items-center gap-2 rounded-md border-2 border-white px-5 py-3 text-xs sm:px-7 sm:text-sm font-extrabold uppercase tracking-wide text-white hover:bg-white hover:text-black"
                 >
-                  Shop Women
+                  Shop Sneakers
                 </Link>
               </div>
             </div>
@@ -384,7 +418,7 @@ export default function HomePage() {
           {categories.map((cat) => (
             <Link
               key={cat.title}
-              href="/men"
+              href={cat.href}
               className="group flex flex-col items-center gap-3"
             >
               <div className="h-20 w-20 overflow-hidden rounded-full border-2 border-zinc-100 shadow-sm transition group-hover:border-[#ed1c24] md:h-28 md:w-28">
@@ -414,11 +448,11 @@ export default function HomePage() {
                 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1200&auto=format&fit=crop',
             },
             {
-              title: 'Women',
-              tag: 'Drop zone',
-              href: '/women',
+              title: 'Sneakers',
+              tag: 'Fresh pairs',
+              href: '/sneakers',
               image:
-                'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop',
             },
             {
               title: 'Collections',
@@ -436,7 +470,7 @@ export default function HomePage() {
               <img
                 src={item.image}
                 alt={item.title}
-                className="h-[420px] w-full object-cover transition duration-700 group-hover:scale-105"
+                className="h-[330px] w-full object-cover sm:h-[420px] transition duration-700 group-hover:scale-105"
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
@@ -747,7 +781,7 @@ export default function HomePage() {
               </p>
 
               <h2 className="mt-3 text-3xl font-black uppercase italic leading-[1.05] text-white md:text-4xl">
-                Get 10% off your first order
+                Get 20% off your first order
               </h2>
 
               <p className="mt-3 max-w-md text-sm text-zinc-400">
@@ -790,7 +824,7 @@ export default function HomePage() {
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-zinc-400">
               <li><Link href="/men" className="hover:text-[#ed1c24]">Men</Link></li>
-              <li><Link href="/women" className="hover:text-[#ed1c24]">Women</Link></li>
+              <li><Link href="/sneakers" className="hover:text-[#ed1c24]">Sneakers</Link></li>
               <li><Link href="/collections" className="hover:text-[#ed1c24]">Collections</Link></li>
             </ul>
           </div>

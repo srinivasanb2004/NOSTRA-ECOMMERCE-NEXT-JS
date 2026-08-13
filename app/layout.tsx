@@ -17,8 +17,19 @@ const marker = Permanent_Marker({
 })
 
 export const metadata: Metadata = {
-  title: 'NOSTRA — Officially Unofficial Streetwear',
-  description: 'Bold graphic tees, hoodies, sneakers and pop-culture fashion.',
+  title: 'NOSTRA Mens Clothing',
+  applicationName: 'NOSTRA Mens Clothing',
+  description: 'NOSTRA mens clothing — modern streetwear, everyday essentials, sneakers and curated menswear.',
+  icons: {
+    icon: '/icon.svg',
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
+  },
+  openGraph: {
+    title: 'NOSTRA Mens Clothing',
+    description: 'Modern menswear, streetwear, sneakers and curated everyday essentials.',
+    type: 'website',
+  },
 }
 
 export default function RootLayout({

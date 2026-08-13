@@ -3,8 +3,8 @@ import { CheckCircle2 } from 'lucide-react'
 
 export default function OrderSuccessPage() {
   return (
-    <main className="container-app flex min-h-[70vh] items-center justify-center py-20">
-      <div className="max-w-md rounded-[2rem] border border-zinc-200 bg-white p-10 text-center shadow-sm">
+    <main className="container-app flex min-h-[65vh] items-center justify-center py-12 sm:py-20">
+      <div className="max-w-md rounded-[1.5rem] border border-zinc-200 bg-white p-6 text-center shadow-sm sm:rounded-[2rem] sm:p-10">
         <CheckCircle2 className="mx-auto h-20 w-20 text-green-600" />
 
         <h1 className="mt-6 text-3xl font-black">Order Confirmed!</h1>

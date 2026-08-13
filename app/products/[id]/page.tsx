@@ -35,8 +35,8 @@ export default async function ProductPage({ params }: Props) {
       : [product.image]
 
   return (
-    <main className="bg-white">
-      <div className="container-app py-8">
+    <main className="bg-white pb-24 lg:pb-0">
+      <div className="container-app py-5 sm:py-8">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           {/* Gallery */}
           <ProductGallery images={images} />
@@ -64,7 +64,7 @@ export default async function ProductPage({ params }: Props) {
             </div>
 
             {/* Price */}
-            <div className="mt-6 flex items-end gap-3">
+            <div className="mt-6 flex flex-wrap items-end gap-x-3 gap-y-2">
               <p className="text-3xl font-black">
                 ₹{product.price}
               </p>
@@ -123,7 +123,7 @@ export default async function ProductPage({ params }: Props) {
             </div>
 
             {/* Actions */}
-            <div className="mt-8 flex gap-3">
+            <div className="mt-8 hidden gap-3 lg:flex">
               <div className="flex-1">
                 <AddToCartButton
                   id={product.id}
@@ -155,7 +155,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
 
         {/* Reviews */}
-        <section className="mt-16 rounded-[2rem] border border-zinc-200 bg-white p-8">
+        <section className="mt-12 rounded-[1.5rem] border border-zinc-200 bg-white p-5 sm:mt-16 sm:rounded-[2rem] sm:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="text-2xl font-bold">Ratings & Reviews</h2>
@@ -210,8 +210,8 @@ export default async function ProductPage({ params }: Props) {
       </div>
 
       {/* Mobile sticky bar */}
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-zinc-200 bg-white/95 p-4 backdrop-blur lg:hidden">
-        <div className="container-app flex items-center gap-4">
+      <div className="fixed inset-x-0 bottom-0 z-[80] border-t border-zinc-200 bg-white/95 px-3 py-3 backdrop-blur lg:hidden">
+        <div className="container-app flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="text-sm text-zinc-500">Price</p>
             <p className="truncate text-lg font-black">
