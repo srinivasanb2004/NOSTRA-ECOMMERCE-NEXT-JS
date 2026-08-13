@@ -1,0 +1,36 @@
+{
+  "name": "nostra-fashion-store",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "seed": "tsx prisma/seed.ts",
+    "lint": "next lint",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.2",
+    "@tailwindcss/postcss": "^4.3.3",
+    "bcryptjs": "^3.0.3",
+    "lucide-react": "^0.542.0",
+    "next": "16.0.0",
+    "next-auth": "^5.0.0-beta.32",
+    "postcss": "^8.5.26",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.5.0",
+    "@types/node": "^24.3.0",
+    "@types/react": "^19.1.10",
+    "prisma": "^6.16.2",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.12",
+    "typescript": "^5.9.2"
+  }
+}
