@@ -316,8 +316,8 @@ export default function HomePage() {
           </div>
 
           {/* Slide content overlay */}
-          <div className="container-app pointer-events-none absolute inset-0 flex items-center py-12 sm:py-20">
-            <div className="pointer-events-auto max-w-2xl text-white">
+          <div className="container-app pointer-events-none absolute inset-0 flex items-start pt-12 pb-32 sm:items-center sm:py-20">
+            <div className="pointer-events-auto w-full max-w-2xl text-white">
               <span className="inline-block rounded bg-[#ed1c24] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.2em]">
                 {heroSlides[heroIndex].badge}
               </span>
@@ -334,10 +334,10 @@ export default function HomePage() {
                 {heroSlides[heroIndex].text}
               </p>
 
-              <div className="mt-7 flex flex-wrap gap-3 sm:mt-10 sm:gap-4">
+              <div className="mt-6 grid w-full max-w-[360px] grid-cols-2 gap-2.5 sm:mt-10 sm:flex sm:max-w-none sm:flex-wrap sm:gap-4">
                 <Link
                   href="/men"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#ed1c24] px-5 py-3 text-xs sm:px-7 sm:text-sm font-extrabold uppercase tracking-wide text-white hover:bg-[#c8151c]"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#ed1c24] px-3 py-3 text-center text-[11px] font-extrabold uppercase tracking-wide text-white hover:bg-[#c8151c] sm:min-h-0 sm:justify-start sm:px-7 sm:text-sm"
                 >
                   Shop Men
                   <ArrowRight className="h-4 w-4" />
@@ -345,7 +345,7 @@ export default function HomePage() {
 
                 <Link
                   href="/sneakers"
-                  className="inline-flex items-center gap-2 rounded-md border-2 border-white px-5 py-3 text-xs sm:px-7 sm:text-sm font-extrabold uppercase tracking-wide text-white hover:bg-white hover:text-black"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-2 border-white px-3 py-3 text-center text-[11px] font-extrabold uppercase tracking-wide text-white hover:bg-white hover:text-black sm:min-h-0 sm:justify-start sm:px-7 sm:text-sm"
                 >
                   Shop Sneakers
                 </Link>
@@ -357,7 +357,7 @@ export default function HomePage() {
           <button
             aria-label="Previous slide"
             onClick={() => changeHero('left')}
-            className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow-md hover:bg-white md:left-6"
+            className="absolute bottom-20 left-4 z-20 rounded-full bg-white/90 p-2.5 shadow-md transition hover:bg-white md:bottom-auto md:left-6 md:top-1/2 md:-translate-y-1/2"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -365,7 +365,7 @@ export default function HomePage() {
           <button
             aria-label="Next slide"
             onClick={() => changeHero('right')}
-            className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow-md hover:bg-white md:right-6"
+            className="absolute bottom-20 right-4 z-20 rounded-full bg-white/90 p-2.5 shadow-md transition hover:bg-white md:bottom-auto md:right-6 md:top-1/2 md:-translate-y-1/2"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
