@@ -280,7 +280,7 @@ export default function HomePage() {
   ]
 
   const perks = [
-    { icon: Truck, title: 'Free Shipping', desc: 'On orders above ₹999' },
+    { icon: Truck, title: 'Free Shipping', desc: 'On orders above ₹1,999' },
     { icon: RefreshCcw, title: '30 Day Returns', desc: 'Easy exchange & refunds' },
     { icon: ShieldCheck, title: '100% Secure', desc: 'Safe & trusted payments' },
     { icon: Percent, title: 'App Exclusive', desc: 'Extra 20% cashback' },

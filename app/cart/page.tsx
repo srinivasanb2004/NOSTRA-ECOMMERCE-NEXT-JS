@@ -12,7 +12,15 @@ export default function CartPage() {
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null)
   const [couponMessage, setCouponMessage] = useState('')
   const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
+  useEffect(() => {
+    setMounted(true)
+    const savedCoupon = localStorage.getItem('nostra-applied-coupon')
+    if (savedCoupon === 'NOSTRA20') {
+      setAppliedCoupon('NOSTRA20')
+      setCoupon('NOSTRA20')
+      setCouponMessage('20% discount applied successfully.')
+    }
+  }, [])
 
   const subtotal = useMemo(() => items.reduce((sum, item) => sum + item.price * item.quantity, 0), [items])
   const shippingTarget = 1999
@@ -27,9 +35,13 @@ export default function CartPage() {
 
   const applyCoupon = () => {
     if (coupon.trim().toUpperCase() === 'NOSTRA20') {
-      setAppliedCoupon('NOSTRA20'); setCouponMessage('20% discount applied successfully.')
+      setAppliedCoupon('NOSTRA20')
+      setCouponMessage('20% discount applied successfully.')
+      localStorage.setItem('nostra-applied-coupon', 'NOSTRA20')
     } else {
-      setAppliedCoupon(null); setCouponMessage('Try NOSTRA20 for 20% off your first order.')
+      setAppliedCoupon(null)
+      setCouponMessage('Try NOSTRA20 for 20% off your first order.')
+      localStorage.removeItem('nostra-applied-coupon')
     }
   }
 
@@ -66,7 +78,7 @@ export default function CartPage() {
               <article key={item.id} className="grid grid-cols-[88px_minmax(0,1fr)] gap-3 rounded-[1.25rem] border border-zinc-200 bg-white p-3 shadow-sm min-[380px]:grid-cols-[100px_minmax(0,1fr)] min-[380px]:gap-4 min-[380px]:p-4 sm:grid-cols-[130px_minmax(0,1fr)] sm:rounded-[1.5rem]">
                 <Link href={`/products/${item.id}`} className="h-32 overflow-hidden rounded-xl bg-zinc-100 min-[380px]:h-36 sm:h-44">{item.image ? <img src={item.image} alt={item.name} className="h-full w-full object-cover transition duration-500 hover:scale-105" /> : null}</Link>
                 <div className="flex min-w-0 flex-col justify-between">
-                  <div><p className="text-[10px] font-black uppercase tracking-[0.18em] text-zinc-400">NOSTRA</p><Link href={`/products/${item.id}`}><h3 className="mt-1 line-clamp-2 font-bold hover:underline">{item.name}</h3></Link><p className="mt-2 text-lg font-black">₹{item.price.toLocaleString('en-IN')}</p><p className="mt-1 text-xs text-zinc-500">Estimated delivery: 2–4 business days</p></div>
+                  <div><p className="text-[10px] font-black uppercase tracking-[0.18em] text-zinc-400">NOSTRA</p><Link href={`/products/${item.id}`}><h3 className="mt-1 line-clamp-2 font-bold hover:underline">{item.name}</h3></Link><p className="mt-2 text-lg font-black">₹{item.price.toLocaleString('en-IN')}</p><p className="mt-1 text-xs text-zinc-500">{item.size ? `Size ${item.size}` : 'Standard fit'}{item.color ? ` · ${item.color}` : ''}</p><p className="mt-1 text-xs text-zinc-500">Estimated delivery: 2–4 business days</p></div>
                   <div className="mt-4 flex flex-col items-start gap-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between">
                     <div className="flex items-center rounded-full border border-zinc-200 p-1"><button onClick={() => decrease(item.id)} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-100" aria-label="Decrease quantity"><Minus className="h-4 w-4" /></button><span className="min-w-8 text-center text-sm font-bold">{item.quantity}</span><button onClick={() => increase(item.id)} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-zinc-100" aria-label="Increase quantity"><Plus className="h-4 w-4" /></button></div>
                     <div className="flex gap-3"><button onClick={() => saveForLater(item)} className="flex items-center gap-1 text-xs font-bold text-zinc-500 hover:text-black"><Heart className="h-4 w-4" />Save</button><button onClick={() => removeItem(item.id)} className="flex items-center gap-1 text-xs font-bold text-red-600 hover:text-red-700"><Trash2 className="h-4 w-4" />Remove</button></div>

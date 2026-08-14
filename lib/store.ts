@@ -7,6 +7,8 @@ export type CartItem = {
   price: number
   image?: string
   quantity: number
+  size?: string
+  color?: string
 }
 
 export type WishlistItem = {
@@ -25,6 +27,7 @@ type CartStore = {
   increase: (id: number) => void
   decrease: (id: number) => void
   clearCart: () => void
+  replaceItems: (items: CartItem[]) => void
 }
 
 type WishlistStore = {
@@ -34,97 +37,31 @@ type WishlistStore = {
   removeItem: (id: number) => void
   isInWishlist: (id: number) => boolean
   clearWishlist: () => void
+  replaceItems: (items: WishlistItem[]) => void
 }
+
+const cartTotals = (items: CartItem[]) => ({
+  items,
+  totalItems: items.reduce((sum, i) => sum + i.quantity, 0),
+  totalPrice: items.reduce((sum, i) => sum + i.price * i.quantity, 0),
+})
 
 export const useCartStore = create<CartStore>()(
   persist(
     (set) => ({
-      items: [],
-      totalItems: 0,
-      totalPrice: 0,
-
-      addItem: (item) =>
-        set((state) => {
-          const existing = state.items.find((i) => i.id === item.id)
-
-          let updatedItems: CartItem[]
-
-          if (existing) {
-            updatedItems = state.items.map((i) =>
-              i.id === item.id
-                ? { ...i, quantity: i.quantity + 1 }
-                : i
-            )
-          } else {
-            updatedItems = [...state.items, { ...item, quantity: 1 }]
-          }
-
-          return {
-            items: updatedItems,
-            totalItems: updatedItems.reduce((sum, i) => sum + i.quantity, 0),
-            totalPrice: updatedItems.reduce(
-              (sum, i) => sum + i.price * i.quantity,
-              0
-            ),
-          }
-        }),
-
-      removeItem: (id) =>
-        set((state) => {
-          const updatedItems = state.items.filter((i) => i.id !== id)
-
-          return {
-            items: updatedItems,
-            totalItems: updatedItems.reduce((sum, i) => sum + i.quantity, 0),
-            totalPrice: updatedItems.reduce(
-              (sum, i) => sum + i.price * i.quantity,
-              0
-            ),
-          }
-        }),
-
-      increase: (id) =>
-        set((state) => {
-          const updatedItems = state.items.map((i) =>
-            i.id === id ? { ...i, quantity: i.quantity + 1 } : i
-          )
-
-          return {
-            items: updatedItems,
-            totalItems: updatedItems.reduce((sum, i) => sum + i.quantity, 0),
-            totalPrice: updatedItems.reduce(
-              (sum, i) => sum + i.price * i.quantity,
-              0
-            ),
-          }
-        }),
-
-      decrease: (id) =>
-        set((state) => {
-          const updatedItems = state.items
-            .map((i) =>
-              i.id === id
-                ? { ...i, quantity: Math.max(1, i.quantity - 1) }
-                : i
-            )
-            .filter((i) => i.quantity > 0)
-
-          return {
-            items: updatedItems,
-            totalItems: updatedItems.reduce((sum, i) => sum + i.quantity, 0),
-            totalPrice: updatedItems.reduce(
-              (sum, i) => sum + i.price * i.quantity,
-              0
-            ),
-          }
-        }),
-
-      clearCart: () =>
-        set({
-          items: [],
-          totalItems: 0,
-          totalPrice: 0,
-        }),
+      items: [], totalItems: 0, totalPrice: 0,
+      addItem: (item) => set((state) => {
+        const existing = state.items.find((i) => i.id === item.id)
+        const updated = existing
+          ? state.items.map((i) => i.id === item.id ? { ...i, ...item, quantity: i.quantity + 1 } : i)
+          : [...state.items, { ...item, quantity: 1 }]
+        return cartTotals(updated)
+      }),
+      removeItem: (id) => set((state) => cartTotals(state.items.filter((i) => i.id !== id))),
+      increase: (id) => set((state) => cartTotals(state.items.map((i) => i.id === id ? { ...i, quantity: i.quantity + 1 } : i))),
+      decrease: (id) => set((state) => cartTotals(state.items.map((i) => i.id === id ? { ...i, quantity: Math.max(1, i.quantity - 1) } : i))),
+      clearCart: () => set({ items: [], totalItems: 0, totalPrice: 0 }),
+      replaceItems: (items) => set(cartTotals(items)),
     }),
     { name: 'nostra-cart' }
   )
@@ -133,40 +70,19 @@ export const useCartStore = create<CartStore>()(
 export const useWishlistStore = create<WishlistStore>()(
   persist(
     (set, get) => ({
-      items: [],
-      totalWishlistItems: 0,
-
-      toggleItem: (item) =>
-        set((state) => {
-          const exists = state.items.some((i) => i.id === item.id)
-
-          const updatedItems = exists
-            ? state.items.filter((i) => i.id !== item.id)
-            : [...state.items, item]
-
-          return {
-            items: updatedItems,
-            totalWishlistItems: updatedItems.length,
-          }
-        }),
-
-      removeItem: (id) =>
-        set((state) => {
-          const updatedItems = state.items.filter((i) => i.id !== id)
-
-          return {
-            items: updatedItems,
-            totalWishlistItems: updatedItems.length,
-          }
-        }),
-
+      items: [], totalWishlistItems: 0,
+      toggleItem: (item) => set((state) => {
+        const exists = state.items.some((i) => i.id === item.id)
+        const items = exists ? state.items.filter((i) => i.id !== item.id) : [...state.items, item]
+        return { items, totalWishlistItems: items.length }
+      }),
+      removeItem: (id) => set((state) => {
+        const items = state.items.filter((i) => i.id !== id)
+        return { items, totalWishlistItems: items.length }
+      }),
       isInWishlist: (id) => get().items.some((i) => i.id === id),
-
-      clearWishlist: () =>
-        set({
-          items: [],
-          totalWishlistItems: 0,
-        }),
+      clearWishlist: () => set({ items: [], totalWishlistItems: 0 }),
+      replaceItems: (items) => set({ items, totalWishlistItems: items.length }),
     }),
     { name: 'nostra-wishlist' }
   )

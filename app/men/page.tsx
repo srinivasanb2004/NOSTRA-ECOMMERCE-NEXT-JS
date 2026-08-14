@@ -3,6 +3,7 @@ import MenFilters from '@/components/men-filters'
 import CategoryHeroSlider from '@/components/category-hero-slider'
 import StyleCards from '@/components/style-cards'
 import { getProductsByCategory } from '@/lib/product-service'
+import { filterProducts, type ProductFilterParams } from '@/lib/product-filter'
 import SortDropdown from '@/components/sort-dropdown'
 
 const heroSlides = [
@@ -21,25 +22,12 @@ const styleCards = [
   { title: 'Street Layers', subtitle: 'Fresh drop', image: 'https://images.unsplash.com/photo-1523398002811-999ca8dec234?q=80&w=1000&auto=format&fit=crop' },
 ]
 
-type Props = { searchParams: Promise<{ search?: string; color?: string; size?: string; maxPrice?: string; sort?: string; stock?: string }> }
+type Props = { searchParams: Promise<ProductFilterParams> }
 
 export default async function MenPage({ searchParams }: Props) {
   const params = await searchParams
-  const search = params.search || ''
-  const color = params.color || ''
-  const size = params.size || ''
-  const maxPrice = Number(params.maxPrice || 8000)
   const sort = params.sort || 'newest'
-  const inStock = params.stock === '1'
-  let men = await getProductsByCategory('Men')
-
-  if (search) men = men.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()))
-  if (color) men = men.filter((p) => p.colors.includes(color))
-  if (size) men = men.filter((p) => p.sizes.includes(size))
-  men = men.filter((p) => p.price <= maxPrice)
-  if (inStock) men = men.filter((p) => p.stock > 0)
-  if (sort === 'price_asc') men.sort((a, b) => a.price - b.price)
-  if (sort === 'price_desc') men.sort((a, b) => b.price - a.price)
+  const men = filterProducts(await getProductsByCategory('Men'), params)
 
   return (
     <main className="bg-white pb-16">

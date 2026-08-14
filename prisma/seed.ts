@@ -38,6 +38,7 @@ function makeProduct(category: string, subcategory: string, index: number) {
   const mrp = price + faker.number.int({ min: 500, max: 2200 })
 
   return {
+    id: index,
     name,
     slug: `${faker.helpers.slugify(name)}-${category.toLowerCase()}-${index}-${Date.now()}`,
     description: sneaker
@@ -61,8 +62,15 @@ function makeProduct(category: string, subcategory: string, index: number) {
 }
 
 async function main() {
-  console.log('Deleting old products...')
+  console.log('Resetting demo commerce data...')
+  await prisma.review.deleteMany()
+  await prisma.wishlistItem.deleteMany()
+  await prisma.cartItem.deleteMany()
+  await prisma.orderItem.deleteMany()
+  await prisma.order.deleteMany()
   await prisma.product.deleteMany()
+  // Keep demo product IDs stable (1-500) across reseeds so persisted carts do not point at vanished IDs.
+  await prisma.$executeRawUnsafe(`SELECT setval(pg_get_serial_sequence('"Product"', 'id'), 1, false)`)
   const data: any[] = []
 
   // Core menswear: 140 products
@@ -78,7 +86,8 @@ async function main() {
 
   console.log(`Creating ${data.length} products...`)
   await prisma.product.createMany({ data, skipDuplicates: true })
-  console.log(`✅ Database now has ${await prisma.product.count()} products with expanded image variety`)
+  await prisma.$executeRawUnsafe(`SELECT setval(pg_get_serial_sequence('"Product"', 'id'), COALESCE((SELECT MAX(id) FROM "Product"), 1), true)`)
+  console.log(`✅ Database now has ${await prisma.product.count()} products with stable IDs 1-500 and expanded image variety`)
 }
 
 main().catch((e) => { console.error(e); process.exit(1) }).finally(async () => prisma.$disconnect())

@@ -22,7 +22,7 @@ export default function ProductGrid({
                             <img
                                 src={product.image || '/placeholder.jpg'}
                                 alt={product.name}
-                                className="product-image h-full w-full object-cover"
+                                className="product-image h-full w-full object-cover object-top"
                             />
 
                             <div className="absolute right-2 top-2 z-10 sm:right-3 sm:top-3">
@@ -59,7 +59,7 @@ export default function ProductGrid({
                             <div className="mt-2 flex items-center gap-1 text-[10px] sm:text-xs text-zinc-600">
                                 <Star className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400" />
                                 {product.rating ? product.rating.toFixed(1) : '4.5'} (
-                                {product.reviewCount || 128})
+                                {product.reviewCount ?? 0})
                             </div>
 
                             <div className="mt-3 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
@@ -87,6 +87,7 @@ export default function ProductGrid({
                             name={product.name}
                             price={product.price}
                             image={product.image || undefined}
+                            stock={product.stock}
                         />
                     </div>
                 </div>

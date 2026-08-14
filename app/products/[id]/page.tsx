@@ -1,232 +1,51 @@
 import { notFound } from 'next/navigation'
-import { Heart, ShieldCheck, Star, Truck } from 'lucide-react'
+import { ShieldCheck, Star, Truck, RotateCcw, Sparkles } from 'lucide-react'
 import ProductGallery from '@/components/product-gallery'
-import SizeSelector from '@/components/size-selector'
-import ColorSelector from '@/components/color-selector'
 import RelatedProducts from '@/components/related-products'
-import AddToCartButton from '@/components/add-to-cart-button'
+import ProductPurchasePanel from '@/components/product-purchase-panel'
+import ReviewForm from '@/components/review-form'
+import RecentlyViewed from '@/components/recently-viewed'
 import { prisma } from '@/lib/prisma'
-import WishlistButton from '@/components/wishlist-button'
 
-type Props = {
-  params: Promise<{ id: string }>
-}
+type Props = { params: Promise<{ id: string }> }
 
 export default async function ProductPage({ params }: Props) {
   const { id } = await params
-
-  const product = await prisma.product.findUnique({
-    where: { id: Number(id) }
-  })
-
+  const product = await prisma.product.findUnique({ where: { id: Number(id) }, include: { reviews: { include: { user: { select: { name: true } } }, orderBy: { createdAt: 'desc' }, take: 8 } } })
   if (!product) notFound()
 
-  const related = await prisma.product.findMany({
-    where: {
-      category: product.category,
-      id: { not: product.id },
-    },
-    take: 4,
-  })
-
-  const images =
-    product.gallery?.length > 0
-      ? product.gallery
-      : [product.image]
+  const related = await prisma.product.findMany({ where: { id: { not: product.id }, OR: [{ subcategory: product.subcategory }, { category: product.category }] }, orderBy: [{ featured: 'desc' }, { rating: 'desc' }], take: 4 })
+  const images = product.gallery?.length ? product.gallery : [product.image]
+  const material = product.category === 'Sneakers' ? 'Breathable textile / synthetic upper, cushioned insole and durable rubber outsole.' : product.subcategory === 'Jackets' ? 'Structured cotton-blend outer with durable trims and soft inner finish.' : 'Soft premium cotton-blend fabric selected for comfort, shape retention and everyday wear.'
 
   return (
-    <main className="bg-white pb-24 lg:pb-0">
+    <main className="bg-white pb-28 lg:pb-0">
       <div className="container-app py-5 sm:py-8">
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          {/* Gallery */}
-          <ProductGallery images={images} />
+        <div className="grid min-w-0 gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+          <ProductGallery images={images} name={product.name} />
+          <div className="min-w-0">
+            <p className="text-sm font-semibold uppercase tracking-wide text-zinc-500">{product.brand} / {product.subcategory}</p>
+            <h1 className="mt-2 text-3xl font-black leading-tight md:text-4xl">{product.name}</h1>
+            <div className="mt-4 flex flex-wrap items-center gap-2"><div className="flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-1 text-sm font-bold text-green-700"><Star className="h-4 w-4 fill-green-600 text-green-600" />{product.rating.toFixed(1)}</div><span className="text-sm text-zinc-500">({product.reviewCount} reviews)</span>{product.featured && <span className="rounded-full bg-zinc-900 px-3 py-1 text-xs font-black uppercase tracking-wide text-white">Bestseller</span>}</div>
+            <div className="mt-6 flex flex-wrap items-end gap-x-3 gap-y-2"><p className="text-3xl font-black">₹{product.price}</p><p className="text-lg text-zinc-400 line-through">₹{product.mrp}</p><span className="rounded-full bg-red-50 px-3 py-1 text-sm font-bold text-[#ed1c24]">{product.discount}% OFF</span></div>
+            <p className="mt-2 text-xs text-zinc-500">Inclusive of all taxes</p>
+            <p className="mt-6 leading-relaxed text-zinc-600">{product.description}</p>
 
-          {/* Product Info */}
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-zinc-500">
-              {product.brand}
-            </p>
+            <ProductPurchasePanel product={{ id: product.id, name: product.name, price: product.price, image: product.image, colors: product.colors, sizes: product.sizes, stock: product.stock, subcategory: product.subcategory }} />
 
-            <h1 className="mt-2 text-3xl font-black leading-tight md:text-4xl">
-              {product.name}
-            </h1>
+            <div className="mt-6 grid gap-3 sm:grid-cols-3"><div className="rounded-2xl bg-zinc-50 p-4"><Truck className="h-5 w-5" /><p className="mt-2 text-sm font-black">Fast delivery</p><p className="mt-1 text-xs text-zinc-500">Free above ₹1,999</p></div><div className="rounded-2xl bg-zinc-50 p-4"><RotateCcw className="h-5 w-5" /><p className="mt-2 text-sm font-black">30-day returns</p><p className="mt-1 text-xs text-zinc-500">Easy exchange window</p></div><div className="rounded-2xl bg-zinc-50 p-4"><ShieldCheck className="h-5 w-5" /><p className="mt-2 text-sm font-black">Secure checkout</p><p className="mt-1 text-xs text-zinc-500">UPI, cards & COD</p></div></div>
 
-            {/* Rating */}
-            <div className="mt-4 flex items-center gap-2">
-              <div className="flex items-center gap-1 rounded-full bg-green-50 px-2 py-1 text-sm font-medium text-green-700">
-                <Star className="h-4 w-4 fill-green-600 text-green-600" />
-                {product.rating.toFixed(1)}
-              </div>
-
-              <span className="text-sm text-zinc-500">
-                ({product.reviewCount} reviews)
-              </span>
-            </div>
-
-            {/* Price */}
-            <div className="mt-6 flex flex-wrap items-end gap-x-3 gap-y-2">
-              <p className="text-3xl font-black">
-                ₹{product.price}
-              </p>
-
-              <p className="text-lg text-zinc-400 line-through">
-                ₹{product.mrp}
-              </p>
-
-              <span className="rounded-full bg-green-50 px-3 py-1 text-sm font-semibold text-green-700">
-                {product.discount}% OFF
-              </span>
-            </div>
-
-            <p className="mt-6 leading-relaxed text-zinc-600">
-              {product.description}
-            </p>
-
-            {/* Color & Size */}
-            <ColorSelector colors={product.colors} />
-            <SizeSelector sizes={product.sizes} />
-
-            {/* Stock */}
-            <div className="mt-6">
-              {product.stock > 0 ? (
-                <p className="font-medium text-green-700">
-                  In stock ({product.stock} left)
-                </p>
-              ) : (
-                <p className="font-medium text-red-600">
-                  Out of stock
-                </p>
-              )}
-            </div>
-
-            {/* Delivery */}
-            <div className="mt-6 rounded-2xl border border-zinc-200 bg-white p-5">
-              <div className="flex items-start gap-3">
-                <Truck className="mt-0.5 h-5 w-5 text-zinc-700" />
-                <div>
-                  <p className="font-semibold">Delivery by Tomorrow</p>
-                  <p className="text-sm text-zinc-600">
-                    Free delivery on orders above ₹999
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-4 flex items-start gap-3">
-                <ShieldCheck className="mt-0.5 h-5 w-5 text-zinc-700" />
-                <div>
-                  <p className="font-semibold">Easy 7-day returns</p>
-                  <p className="text-sm text-zinc-600">
-                    Hassle-free returns and exchanges
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Actions */}
-            <div className="mt-8 hidden gap-3 lg:flex">
-              <div className="flex-1">
-                <AddToCartButton
-                  id={product.id}
-                  name={product.name}
-                  price={product.price}
-                />
-              </div>
-
-              <WishlistButton
-                id={product.id}
-                name={product.name}
-                price={product.price}
-                image={product.image || undefined}
-              />
-            </div>
-
-            {/* Highlights */}
-            <div className="mt-10 rounded-2xl border border-zinc-200 bg-white p-5">
-              <h3 className="font-semibold">Product Highlights</h3>
-
-              <ul className="mt-3 space-y-2 text-sm text-zinc-600">
-                <li>• Premium quality fabric</li>
-                <li>• Soft and breathable feel</li>
-                <li>• Regular fit silhouette</li>
-                <li>• Durable stitching and finish</li>
-              </ul>
-            </div>
+            <div className="mt-8 divide-y rounded-2xl border border-zinc-200 px-5"><details open className="group py-5"><summary className="cursor-pointer list-none font-black">Product details</summary><ul className="mt-3 space-y-2 text-sm text-zinc-600"><li>• Category: {product.subcategory}</li><li>• Fit: Modern everyday silhouette</li><li>• Finish: Premium NOSTRA construction</li><li>• Designed for repeat wear</li></ul></details><details className="group py-5"><summary className="cursor-pointer list-none font-black">Material & care</summary><p className="mt-3 text-sm leading-6 text-zinc-600">{material}</p><p className="mt-2 text-sm text-zinc-600">Care: gentle wash, wash similar colours together, dry in shade and avoid harsh bleach.</p></details></div>
           </div>
         </div>
 
-        {/* Reviews */}
         <section className="mt-12 rounded-[1.5rem] border border-zinc-200 bg-white p-5 sm:mt-16 sm:rounded-[2rem] sm:p-8">
-          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div>
-              <h2 className="text-2xl font-bold">Ratings & Reviews</h2>
-              <p className="mt-1 text-zinc-600">
-                What our customers are saying
-              </p>
-            </div>
-
-            <div className="text-center md:text-right">
-              <p className="text-4xl font-black">
-                {product.rating.toFixed(1)}
-              </p>
-              <p className="text-sm text-zinc-500">
-                Based on {product.reviewCount} reviews
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {[
-              {
-                name: 'Aarav',
-                text: 'Excellent fabric quality and the fit is exactly as expected.',
-              },
-              {
-                name: 'Kavin',
-                text: 'Looks premium and feels comfortable for all-day wear.',
-              },
-            ].map((review) => (
-              <div
-                key={review.name}
-                className="rounded-2xl border border-zinc-200 p-5"
-              >
-                <div className="flex items-center gap-2">
-                  <div className="flex text-yellow-400">
-                    {'★★★★★'}
-                  </div>
-                </div>
-
-                <p className="mt-3 text-zinc-700">{review.text}</p>
-
-                <p className="mt-4 text-sm font-semibold text-zinc-900">
-                  {review.name}
-                </p>
-              </div>
-            ))}
-          </div>
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"><div><div className="flex items-center gap-2 text-[#ed1c24]"><Sparkles className="h-4 w-4" /><p className="text-xs font-black uppercase tracking-[0.2em]">Verified style feedback</p></div><h2 className="mt-2 text-2xl font-black">Ratings & Reviews</h2><p className="mt-1 text-zinc-600">What NOSTRA customers are saying</p></div><div className="md:text-right"><p className="text-4xl font-black">{product.rating.toFixed(1)}</p><p className="text-sm text-zinc-500">Based on {product.reviewCount} reviews</p></div></div>
+          <div className="mt-8 grid gap-5 lg:grid-cols-[1fr_0.8fr]"><div className="space-y-4">{product.reviews.length ? product.reviews.map((review) => <article key={review.id} className="rounded-2xl border border-zinc-200 p-5"><div className="flex text-yellow-400">{'★★★★★'.split('').map((star, index) => <span key={index} className={index < review.rating ? '' : 'text-zinc-200'}>{star}</span>)}</div>{review.title && <h3 className="mt-3 font-black">{review.title}</h3>}<p className="mt-2 text-zinc-700">{review.comment}</p><p className="mt-4 text-sm font-semibold text-zinc-900">{review.user.name || 'NOSTRA Customer'}</p></article>) : <div className="rounded-2xl bg-zinc-50 p-6 text-sm text-zinc-600">No customer reviews yet. Be the first to review this product.</div>}</div><ReviewForm productId={product.id} /></div>
         </section>
 
-        {/* Related */}
         <RelatedProducts products={related} />
-      </div>
-
-      {/* Mobile sticky bar */}
-      <div className="fixed inset-x-0 bottom-0 z-[80] border-t border-zinc-200 bg-white/95 px-3 py-3 backdrop-blur lg:hidden">
-        <div className="container-app flex items-center gap-3">
-          <div className="min-w-0 flex-1">
-            <p className="text-sm text-zinc-500">Price</p>
-            <p className="truncate text-lg font-black">
-              ₹{product.price}
-            </p>
-          </div>
-
-          <div className="flex-1">
-            <AddToCartButton
-              id={product.id}
-              name={product.name}
-              price={product.price}
-            />
-          </div>
-        </div>
+        <RecentlyViewed currentId={product.id} />
       </div>
     </main>
   )

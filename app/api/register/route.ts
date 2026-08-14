@@ -1,38 +1,4 @@
 import { NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
 import bcrypt from 'bcryptjs'
-
-export async function POST(req: Request) {
-  try {
-    const { name, email, password } = await req.json()
-
-    const existing = await prisma.user.findUnique({
-      where: { email }
-    })
-
-    if (existing) {
-      return NextResponse.json(
-        { error: 'Email already exists' },
-        { status: 400 }
-      )
-    }
-
-    const hashedPassword = await bcrypt.hash(password, 10)
-
-    await prisma.user.create({
-      data: {
-        name,
-        email,
-        password: hashedPassword
-      }
-    })
-
-    return NextResponse.json({ success: true })
-  } catch (error) {
-    console.error(error)
-    return NextResponse.json(
-      { error: 'Registration failed' },
-      { status: 500 }
-    )
-  }
-}
+import { prisma } from '@/lib/prisma'
+export async function POST(req:Request){try{const {name,email,password}=await req.json();if(!name||!email||!password)return NextResponse.json({error:'All fields are required.'},{status:400});if(String(password).length<8)return NextResponse.json({error:'Password must be at least 8 characters.'},{status:400});const normalized=String(email).trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(normalized))return NextResponse.json({error:'Enter a valid email address.'},{status:400});if(await prisma.user.findUnique({where:{email:normalized}}))return NextResponse.json({error:'An account with this email already exists.'},{status:409});const hash=await bcrypt.hash(String(password),12);await prisma.user.create({data:{name:String(name).trim(),email:normalized,password:hash}});return NextResponse.json({ok:true},{status:201})}catch{return NextResponse.json({error:'Unable to create account.'},{status:500})}}

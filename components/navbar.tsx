@@ -6,9 +6,10 @@ import { useCartStore, useWishlistStore } from '@/lib/store'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import SearchBar from '@/components/search-bar'
+import { useSession } from 'next-auth/react'
 
 const ANNOUNCEMENTS = [
-  'FREE SHIPPING ON ORDERS ABOVE ₹999',
+  'FREE SHIPPING ON ORDERS ABOVE ₹1,999',
   'FLAT 20% OFF ON YOUR FIRST ORDER — USE CODE NOSTRA20',
   '30 DAYS EASY RETURNS & EXCHANGES',
   'COD AVAILABLE ON ALL ORDERS',
@@ -23,6 +24,7 @@ const MOBILE_LINKS = [
 
 export default function Navbar() {
   const pathname = usePathname()
+  const { status } = useSession()
   const totalItems = useCartStore((state) => state.totalItems)
   const totalWishlistItems = useWishlistStore((state) => state.totalWishlistItems)
   const [mounted, setMounted] = useState(false)
@@ -83,7 +85,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex shrink-0 items-center gap-0 sm:gap-1 md:gap-2">
-            <Link href="/login" aria-label="Account" className="rounded-full p-2 text-zinc-800 transition hover:bg-zinc-100">
+            <Link href={status === 'authenticated' ? '/account' : '/login'} aria-label="Account" className="rounded-full p-2 text-zinc-800 transition hover:bg-zinc-100">
               <User className="h-5 w-5" />
             </Link>
             <Link href="/wishlist" className="relative rounded-full p-2 text-zinc-800 transition hover:bg-zinc-100" aria-label="Wishlist">
@@ -148,7 +150,9 @@ export default function Navbar() {
                 <p className="mt-2 text-sm text-white/80">Use NOSTRA20 in your cart for 20% off your first order.</p>
               </div>
 
-              <div className="mt-7 grid grid-cols-2 gap-3">
+              <Link href={status === 'authenticated' ? '/account' : '/login'} onClick={() => setMobileOpen(false)} className="mt-6 flex items-center justify-between rounded-2xl border border-zinc-200 px-4 py-4 text-sm font-black uppercase"><span className="flex items-center gap-2"><User className="h-4 w-4" />{status === 'authenticated' ? 'My account' : 'Sign in'}</span><ChevronRight className="h-4 w-4" /></Link>
+
+              <div className="mt-3 grid grid-cols-2 gap-3">
                 <Link href="/wishlist" onClick={() => setMobileOpen(false)} className="flex items-center justify-center gap-2 rounded-xl border border-zinc-200 px-3 py-3 text-sm font-bold"><Heart className="h-4 w-4" /> Wishlist</Link>
                 <Link href="/cart" onClick={() => setMobileOpen(false)} className="flex items-center justify-center gap-2 rounded-xl border border-zinc-200 px-3 py-3 text-sm font-bold"><ShoppingBag className="h-4 w-4" /> Cart</Link>
               </div>

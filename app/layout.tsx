@@ -4,6 +4,7 @@ import './globals.css'
 
 import Navbar from '@/components/navbar'
 import { AuthProvider } from '@/components/auth-provider'
+import UserDataSync from '@/components/user-data-sync'
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -44,6 +45,7 @@ export default function RootLayout({
       >
         <AuthProvider>
           <div className="min-h-screen">
+            <UserDataSync />
             <Navbar />
             {children}
           </div>

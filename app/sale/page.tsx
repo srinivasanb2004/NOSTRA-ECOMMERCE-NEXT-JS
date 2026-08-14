@@ -1,25 +1,5 @@
+import Link from 'next/link'
 import ProductGrid from '@/components/product-grid'
+import SaleCountdown from '@/components/sale-countdown'
 import { getSaleProducts } from '@/lib/product-service'
-
-export default async function SalePage() {
-  const products = await getSaleProducts()
-
-  return (
-    <main className="bg-white pb-16">
-      <section className="overflow-hidden bg-[#ed1c24] text-white">
-        <div className="container-app py-12 text-center sm:py-16">
-          <span className="inline-flex rounded-full bg-white/15 px-4 py-2 text-xs font-black uppercase tracking-[0.22em]">Limited-time prices</span>
-          <h1 className="mt-4 text-5xl font-black uppercase italic sm:text-6xl">NOSTRA Sale</h1>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-white/80 sm:text-base">Shop products with 20% or more off while the drop lasts.</p>
-        </div>
-      </section>
-      <section className="container-app py-10 sm:py-12">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div><p className="text-xs font-black uppercase tracking-[0.2em] text-[#ed1c24]">Price drop</p><h2 className="mt-1 text-3xl font-black uppercase italic">Best deals</h2></div>
-          <p className="text-sm text-zinc-500">{products.length} products</p>
-        </div>
-        {products.length > 0 ? <ProductGrid products={products} /> : <p className="rounded-2xl bg-zinc-50 p-10 text-center text-zinc-500">No sale products yet. Run the updated seed to refresh the catalog.</p>}
-      </section>
-    </main>
-  )
-}
+export default async function SalePage({searchParams}:{searchParams:Promise<{discount?:string}>}){const {discount}=await searchParams;const min=[20,30,40,50].includes(Number(discount))?Number(discount):20;const products=await getSaleProducts(min);return <main className="bg-white pb-16"><section className="overflow-hidden bg-[#ed1c24] text-white"><div className="container-app py-12 text-center sm:py-16"><span className="inline-flex rounded-full bg-white/15 px-4 py-2 text-xs font-black uppercase tracking-[0.22em]">Limited-time prices</span><h1 className="mt-4 text-5xl font-black uppercase italic sm:text-6xl">NOSTRA Sale</h1><p className="mx-auto mt-3 max-w-xl text-sm text-white/80 sm:text-base">Shop the biggest current markdowns before this sale window resets.</p><SaleCountdown/></div></section><section className="container-app py-10 sm:py-12"><div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-black uppercase tracking-[0.2em] text-[#ed1c24]">Price drop</p><h2 className="mt-1 text-3xl font-black uppercase italic">{min}%+ off</h2></div><p className="text-sm text-zinc-500">{products.length} products</p></div><div className="mb-7 flex flex-wrap gap-2">{[20,30,40,50].map(d=><Link key={d} href={d===20?'/sale':`/sale?discount=${d}`} className={`rounded-full border px-4 py-2 text-xs font-black uppercase transition ${min===d?'border-black bg-black text-white':'border-zinc-300 hover:border-black'}`}>{d}%+ OFF</Link>)}</div>{products.length?<ProductGrid products={products}/>:<p className="rounded-2xl bg-zinc-50 p-10 text-center text-zinc-500">No products currently match this discount tier.</p>}</section></main>}

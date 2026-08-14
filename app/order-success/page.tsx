@@ -1,38 +1,7 @@
 import Link from 'next/link'
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, PackageCheck } from 'lucide-react'
 
-export default function OrderSuccessPage() {
-  return (
-    <main className="container-app flex min-h-[65vh] items-center justify-center py-12 sm:py-20">
-      <div className="max-w-md rounded-[1.5rem] border border-zinc-200 bg-white p-6 text-center shadow-sm sm:rounded-[2rem] sm:p-10">
-        <CheckCircle2 className="mx-auto h-20 w-20 text-green-600" />
-
-        <h1 className="mt-6 text-3xl font-black">Order Confirmed!</h1>
-
-        <p className="mt-3 text-zinc-600">
-          Thank you for shopping with NOSTRA. Your order has been placed successfully.
-        </p>
-
-        <div className="mt-6 rounded-xl bg-zinc-50 p-4 text-sm text-zinc-700">
-          Estimated delivery: <span className="font-semibold">2-5 business days</span>
-        </div>
-
-        <div className="mt-8 flex flex-col gap-3">
-          <Link
-            href="/men"
-            className="rounded-md bg-[#ed1c24] px-6 py-3 text-sm font-bold uppercase tracking-wide text-white hover:bg-[#c8151c]"
-          >
-            Continue Shopping
-          </Link>
-
-          <Link
-            href="/"
-            className="rounded-full border border-zinc-300 px-6 py-3 text-sm font-semibold hover:border-black"
-          >
-            Go to Home
-          </Link>
-        </div>
-      </div>
-    </main>
-  )
+export default async function OrderSuccessPage({ searchParams }: { searchParams: Promise<{ order?: string }> }) {
+  const { order } = await searchParams
+  return <main className="bg-zinc-50"><div className="container-app flex min-h-[65vh] items-center justify-center py-12"><div className="w-full max-w-xl rounded-[2rem] border border-zinc-200 bg-white p-7 text-center shadow-sm sm:p-10"><span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-green-50 text-green-600"><CheckCircle2 className="h-9 w-9" /></span><p className="mt-5 text-xs font-black uppercase tracking-[0.2em] text-green-700">Order confirmed</p><h1 className="mt-2 text-3xl font-black">Thanks for shopping NOSTRA.</h1><p className="mx-auto mt-3 max-w-md text-zinc-600">We’ve received your order and it’s now being prepared. You can follow its progress from My Orders when signed in.</p>{order && <div className="mx-auto mt-6 inline-flex items-center gap-2 rounded-full bg-zinc-100 px-4 py-2 text-sm font-black"><PackageCheck className="h-4 w-4" /> {order}</div>}<div className="mt-8 grid gap-3 sm:grid-cols-2"><Link href="/men" className="rounded-full bg-black px-5 py-3 text-sm font-black uppercase text-white">Continue shopping</Link><Link href="/orders" className="rounded-full border border-zinc-300 px-5 py-3 text-sm font-black uppercase">View my orders</Link></div></div></div></main>
 }

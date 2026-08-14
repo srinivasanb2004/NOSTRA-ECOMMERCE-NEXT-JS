@@ -3,6 +3,7 @@ import ProductGrid from '@/components/product-grid'
 import MenFilters from '@/components/men-filters'
 import SortDropdown from '@/components/sort-dropdown'
 import { getProductsBySubcategory } from '@/lib/product-service'
+import { filterProducts, type ProductFilterParams } from '@/lib/product-filter'
 
 const categoryConfig = {
   't-shirts': {
@@ -47,7 +48,7 @@ const categoryConfig = {
 
 type Props = {
   params: Promise<{ slug: string }>
-  searchParams: Promise<{ search?: string; color?: string; size?: string; maxPrice?: string; sort?: string; stock?: string }>
+  searchParams: Promise<ProductFilterParams>
 }
 
 export default async function CategoryPage({ params, searchParams }: Props) {
@@ -56,21 +57,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   if (!config) notFound()
 
   const query = await searchParams
-  const search = query.search || ''
-  const color = query.color || ''
-  const size = query.size || ''
-  const maxPrice = Number(query.maxPrice || 8000)
   const sort = query.sort || 'newest'
-  const inStock = query.stock === '1'
-
-  let products = await getProductsBySubcategory(config.title)
-  if (search) products = products.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()))
-  if (color) products = products.filter((p) => p.colors.includes(color))
-  if (size) products = products.filter((p) => p.sizes.includes(size))
-  products = products.filter((p) => p.price <= maxPrice)
-  if (inStock) products = products.filter((p) => p.stock > 0)
-  if (sort === 'price_asc') products.sort((a, b) => a.price - b.price)
-  if (sort === 'price_desc') products.sort((a, b) => b.price - a.price)
+  const products = filterProducts(await getProductsBySubcategory(config.title), query)
 
   return (
     <main className="bg-white pb-16">

@@ -4,6 +4,7 @@ import SortDropdown from '@/components/sort-dropdown'
 import CategoryHeroSlider from '@/components/category-hero-slider'
 import StyleCards from '@/components/style-cards'
 import { getProductsByCategory } from '@/lib/product-service'
+import { filterProducts, type ProductFilterParams } from '@/lib/product-filter'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 
@@ -23,24 +24,12 @@ const edits = [
   { title: 'Trousers', subtitle: 'Sharp & relaxed', image: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?q=80&w=1000&auto=format&fit=crop' },
 ]
 
-type Props = { searchParams: Promise<{ search?: string; color?: string; size?: string; maxPrice?: string; sort?: string; stock?: string }> }
+type Props = { searchParams: Promise<ProductFilterParams> }
 
 export default async function CollectionsPage({ searchParams }: Props) {
   const params = await searchParams
-  const search = params.search || ''
-  const color = params.color || ''
-  const size = params.size || ''
-  const maxPrice = Number(params.maxPrice || 8000)
   const sort = params.sort || 'newest'
-  const inStock = params.stock === '1'
-  let collections = await getProductsByCategory('Collections')
-  if (search) collections = collections.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()))
-  if (color) collections = collections.filter((p) => p.colors.includes(color))
-  if (size) collections = collections.filter((p) => p.sizes.includes(size))
-  collections = collections.filter((p) => p.price <= maxPrice)
-  if (inStock) collections = collections.filter((p) => p.stock > 0)
-  if (sort === 'price_asc') collections.sort((a, b) => a.price - b.price)
-  if (sort === 'price_desc') collections.sort((a, b) => b.price - a.price)
+  const collections = filterProducts(await getProductsByCategory('Collections'), params)
 
   return (
     <main className="bg-white pb-16">

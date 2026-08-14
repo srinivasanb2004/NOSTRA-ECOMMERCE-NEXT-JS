@@ -4,6 +4,7 @@ import StyleCards from '@/components/style-cards'
 import MenFilters from '@/components/men-filters'
 import SortDropdown from '@/components/sort-dropdown'
 import { getProductsByCategory } from '@/lib/product-service'
+import { filterProducts, type ProductFilterParams } from '@/lib/product-filter'
 import { Footprints, RefreshCcw, ShieldCheck, Truck } from 'lucide-react'
 
 const heroSlides = [
@@ -20,24 +21,12 @@ const shoeEdits = [
   { title: 'High Tops', subtitle: 'Street icon', image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=1000&auto=format&fit=crop' },
 ]
 
-type Props = { searchParams: Promise<{ search?: string; color?: string; size?: string; maxPrice?: string; sort?: string; stock?: string }> }
+type Props = { searchParams: Promise<ProductFilterParams> }
 
 export default async function SneakersPage({ searchParams }: Props) {
   const params = await searchParams
-  const search = params.search || ''
-  const color = params.color || ''
-  const size = params.size || ''
-  const maxPrice = Number(params.maxPrice || 8000)
   const sort = params.sort || 'newest'
-  const inStock = params.stock === '1'
-  let sneakers = await getProductsByCategory('Sneakers')
-  if (search) sneakers = sneakers.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()))
-  if (color) sneakers = sneakers.filter((p) => p.colors.includes(color))
-  if (size) sneakers = sneakers.filter((p) => p.sizes.includes(size))
-  sneakers = sneakers.filter((p) => p.price <= maxPrice)
-  if (inStock) sneakers = sneakers.filter((p) => p.stock > 0)
-  if (sort === 'price_asc') sneakers.sort((a, b) => a.price - b.price)
-  if (sort === 'price_desc') sneakers.sort((a, b) => b.price - a.price)
+  const sneakers = filterProducts(await getProductsByCategory('Sneakers'), params)
 
   return (
     <main className="bg-white pb-16">
